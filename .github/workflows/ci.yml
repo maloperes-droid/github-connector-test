@@ -1,1 +1,22 @@
-name: Vérifications simples\n\non:\n  push:\n    branches: [main]\n  pull_request:\n    branches: [main]\n\njobs:\n  validate:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Récupérer le dépôt\n        uses: actions/checkout@v4\n      - name: Configurer Python\n        uses: actions/setup-python@v5\n        with:\n          python-version: "3.x"\n      - name: Valider la configuration JSON\n        run: python -m json.tool config/initial-config.json >/dev/null\n      - name: Exécuter les tests unitaires\n        run: python -m unittest discover -s tests -p "test_*.py" -v\n
+name: Vérifications simples
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt
+        uses: actions/checkout@v4
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Valider la configuration JSON
+        run: python -m json.tool config/initial-config.json >/dev/null
+      - name: Exécuter les tests unitaires
+        run: python -m unittest discover -s tests -p "test_*.py" -v
