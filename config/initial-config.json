@@ -1,0 +1,14 @@
+{
+  "project": "github-connector-test",
+  "version": 1,
+  "description": "Configuration initiale pour les tests du connecteur GitHub",
+  "repository": {
+    "defaultBranch": "main",
+    "visibility": "public"
+  },
+  "tests": {
+    "readOperations": true,
+    "writeOperations": true,
+    "githubActions": false
+  }
+}
